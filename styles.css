@@ -222,7 +222,62 @@ h1 em {
 .artifact-note { margin: 13px 5px 0; color: #617188; font-size: 10px; }
 .artifact-note code { color: #8294ad; }
 
-.mechanism { padding: 130px 0 60px; scroll-margin-top: 80px; }
+.reality-section { padding: 105px 0 25px; scroll-margin-top: 80px; }
+.reality-path { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.reality-path::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 52px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(99, 230, 213, .08), rgba(99, 230, 213, .7), rgba(141, 168, 255, .7), rgba(180, 151, 255, .08));
+  box-shadow: 0 0 18px rgba(99, 230, 213, .18);
+}
+.reality-card {
+  position: relative;
+  z-index: 1;
+  min-height: 286px;
+  padding: 19px 19px 17px;
+  border: 1px solid #202b3d;
+  border-radius: 21px;
+  background: radial-gradient(circle at 50% 23%, rgba(99, 230, 213, .09), transparent 31%), linear-gradient(150deg, #101825, #090e17 75%);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .2);
+}
+.reality-card.cluster { background: radial-gradient(circle at 50% 23%, rgba(141, 168, 255, .1), transparent 31%), linear-gradient(150deg, #101825, #090e17 75%); }
+.reality-card.shadow { background: radial-gradient(circle at 50% 23%, rgba(243, 192, 108, .09), transparent 31%), linear-gradient(150deg, #101825, #090e17 75%); }
+.reality-card.route { background: radial-gradient(circle at 50% 23%, rgba(180, 151, 255, .1), transparent 31%), linear-gradient(150deg, #101825, #090e17 75%); }
+.reality-step { color: #6e8098; font-family: "SFMono-Regular", Consolas, monospace; font-size: 10px; letter-spacing: .12em; }
+.reality-icon { position: relative; width: 82px; height: 63px; margin: 10px auto 8px; }
+.reality-icon::before,
+.reality-icon::after { content: ""; position: absolute; height: 1px; background: rgba(99, 230, 213, .64); transform-origin: left center; }
+.reality-icon::before { width: 50px; left: 16px; top: 21px; transform: rotate(25deg); }
+.reality-icon::after { width: 43px; left: 17px; top: 46px; transform: rotate(-29deg); }
+.reality-icon i { position: absolute; width: 10px; height: 10px; border: 2px solid #67dfd1; border-radius: 50%; background: #0c1420; box-shadow: 0 0 14px rgba(99, 230, 213, .55); }
+.reality-icon i:nth-child(1) { left: 7px; top: 12px; }
+.reality-icon i:nth-child(2) { right: 7px; top: 34px; }
+.reality-icon i:nth-child(3) { left: 9px; bottom: 0; }
+.cluster-icon i { border-color: var(--blue); box-shadow: 0 0 13px rgba(141, 168, 255, .48); }
+.cluster-icon i:nth-child(1) { left: 12px; top: 9px; }
+.cluster-icon i:nth-child(2) { right: 11px; top: 11px; }
+.cluster-icon i:nth-child(3) { left: 22px; bottom: 3px; }
+.cluster-icon i:nth-child(4) { right: 18px; bottom: 8px; }
+.shadow-icon { border: 1px dashed rgba(243, 192, 108, .48); border-radius: 50%; }
+.shadow-icon::before, .shadow-icon::after { display: none; }
+.shadow-icon i:nth-child(1) { left: 34px; top: 25px; border-color: var(--amber); box-shadow: 0 0 24px rgba(243, 192, 108, .5); }
+.route-icon::before { width: 57px; left: 12px; top: 31px; transform: rotate(0); background: rgba(180, 151, 255, .72); }
+.route-icon::after { display: none; }
+.route-icon i { border-color: var(--violet); box-shadow: 0 0 14px rgba(180, 151, 255, .5); }
+.route-icon i:nth-child(1) { left: 4px; top: 26px; }
+.route-icon i:nth-child(2) { left: 36px; top: 26px; }
+.route-icon i:nth-child(3) { right: 3px; top: 26px; }
+.reality-card h3 { margin: 10px 0 8px; font-size: 17px; }
+.reality-card p { margin: 0; color: #8191a8; font-size: 12.5px; line-height: 1.58; }
+.reality-card small { display: block; margin-top: 17px; color: #71849b; font-family: "SFMono-Regular", Consolas, monospace; font-size: 9.5px; }
+.reality-footnote { max-width: 760px; margin: 21px auto 0; color: #697b92; font-size: 11px; text-align: center; }
+
+.mechanism { padding: 105px 0 60px; scroll-margin-top: 80px; }
 .compact { margin-bottom: 29px; }
 .mechanism-grid,
 .install-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -298,6 +353,8 @@ footer > a:last-child { justify-self: end; color: #8294ad; text-decoration: none
   .hero { padding-top: 65px; }
   .proof { flex-wrap: wrap; }
   .section-heading { grid-template-columns: 1fr; gap: 12px; }
+  .reality-path { grid-template-columns: repeat(2, 1fr); }
+  .reality-path::before { display: none; }
   .live-map { height: 72vh; min-height: 560px; }
   .map-origin { justify-self: start; }
   .map-chrome { grid-template-columns: 58px 1fr auto; padding: 0 12px; }
@@ -319,6 +376,9 @@ footer > a:last-child { justify-self: end; color: #8294ad; text-decoration: none
   .proof { display: grid; grid-template-columns: 1fr; max-width: 280px; margin-inline: auto; margin-top: 30px; }
   .proof li { justify-content: space-between; }
   .demo-section { padding-top: 55px; }
+  .reality-section { padding-top: 72px; }
+  .reality-path { grid-template-columns: 1fr; }
+  .reality-card { min-height: 0; }
   .map-shell { border-radius: 19px; }
   .map-origin strong { display: none; }
   .map-chrome { grid-template-columns: 45px 1fr auto; font-size: 10px; }

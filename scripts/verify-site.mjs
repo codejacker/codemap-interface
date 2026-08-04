@@ -12,6 +12,10 @@ const checks = [
   [index.includes('src="demo/map.html"'), "landing page embeds the real map"],
   [index.includes('href="demo/map.html"'), "landing page offers a full-screen map"],
   [index.includes('name="viewport"'), "landing page declares a mobile viewport"],
+  [index.includes('id="reality"'), "landing page explains how the map stays anchored in reality"],
+  [index.includes("Parse the code") && index.includes("Cluster, then name")
+    && index.includes("Keep unknowns visible") && index.includes("Guide the agent"),
+  "landing page names all four evidence mechanisms"],
   [styles.includes("@media (max-width: 560px)"), "landing page includes a phone layout"],
   [!index.toLowerCase().includes("nebius"), "Nebius branding is absent"],
   [map.includes('id="codemap-data"'), "demo contains a generated Codemap graph"],
