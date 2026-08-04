@@ -47,4 +47,4 @@
 - [x] **Step 3: Add Orient → Route → Retrieve explanation and private-beta installation surfaces.**
 - [x] **Step 4: Add reduced-motion, phone and tablet styles.**
 - [x] **Step 5: Serve the repository locally and verify the landing page and map return HTTP 200.**
-- [ ] **Step 6: Commit and push `main`, then verify the GitHub Pages URL serves the new title and embedded map.**
+- [x] **Step 6: Commit and push `main`, then verify the GitHub Pages URL serves the new title and embedded map.**
