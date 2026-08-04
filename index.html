@@ -3,65 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Codemap turns software structure, workflows, evidence, and change impact into one human-readable map shared with AI agents.">
-  <title>Codemap — See How Software Actually Works</title>
+  <meta name="theme-color" content="#070a11">
+  <meta name="description" content="Codemap turns real code into a navigable structural graph shared by humans and coding agents.">
+  <title>Codemap — See the system before the agent speaks</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <header class="masthead">
-      <img src="nebius-academy.svg" alt="Nebius Academy">
-      <span>Nebius Academy · 2026</span>
-    </header>
+  <div class="ambient" aria-hidden="true"></div>
 
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Codemap home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Codemap</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#demo">Live map</a>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a class="nav-cta" href="demo/map.html">Open full map</a>
+    </nav>
+  </header>
+
+  <main id="top">
     <section class="hero">
-      <p class="eyebrow"><span></span> Human interface for AI-built software</p>
-      <h1>Codemap: <em>See How Software Actually Works</em></h1>
-      <p class="dek">A human interface between people, AI agents, and evolving code.</p>
-      <p class="status">Interactive experience coming soon.</p>
+      <p class="eyebrow"><span></span> A human interface for coding agents</p>
+      <h1>See the system <em>before the agent speaks.</em></h1>
+      <p class="hero-copy">Codemap turns real code into a navigable structural graph—so humans and agents can see dependencies, follow routes, and retrieve only the context they need.</p>
+      <div class="hero-actions">
+        <a class="primary-action" href="#demo">Explore the live map <span>↓</span></a>
+        <a class="secondary-action" href="#install">Connect your agent</a>
+      </div>
+      <ul class="proof" aria-label="Demo facts">
+        <li><strong>Real repository</strong><span>Multi-purpose agent</span></li>
+        <li><strong>1,221 nodes</strong><span>2,010 relationships</span></li>
+        <li><strong>Generated</strong><span>Not hand-drawn</span></li>
+      </ul>
     </section>
 
-    <section class="visual" aria-label="Future Codemap interface">
-      <img src="codemap-future.jpg" alt="Future Codemap interface showing a highlighted workflow across a software system and its exact source evidence">
+    <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Live repository</p>
+          <h2 id="demo-title">The interface is the demonstration.</h2>
+        </div>
+        <p>This is a real Codemap artifact generated from a 20,723-line agent system. Pan, zoom, switch layers, inspect nodes and roads, and drill toward source.</p>
+      </div>
+
+      <div class="map-shell">
+        <div class="map-chrome">
+          <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="map-origin"><span class="live-dot"></span> Generated from <strong>multi_purpose_agent</strong></div>
+          <a href="demo/map.html" aria-label="Open the Codemap demonstration full screen">Full screen ↗</a>
+        </div>
+        <iframe
+          class="live-map"
+          src="demo/map.html"
+          title="Interactive Codemap of a multi-purpose agent repository"
+          loading="eager"
+        ></iframe>
+        <div class="mobile-map-note">
+          <strong>On a phone?</strong>
+          <span>Open the map full screen for more room to pan and inspect.</span>
+          <a href="demo/map.html">Open map ↗</a>
+        </div>
+      </div>
+
+      <p class="artifact-note">Snapshot <code>e13ec4a</code> · Static analysis is deterministic; dynamic runtime behavior is not claimed as proven.</p>
     </section>
 
-    <section class="promise">
-      <div>
-        <strong>Ask any question.</strong>
-        <span>See the real workflow through the system.</span>
+    <section class="mechanism" id="how" aria-labelledby="how-title">
+      <div class="section-heading compact">
+        <div>
+          <p class="section-kicker">One shared structure</p>
+          <h2 id="how-title">Orient. Route. Retrieve.</h2>
+        </div>
+        <p>The map is useful to the person reviewing the system and to the agent deciding where to look next.</p>
       </div>
-      <div>
-        <strong>Inspect every claim.</strong>
-        <span>Move from overview to exact evidence.</span>
-      </div>
-      <div>
-        <strong>Understand every change.</strong>
-        <span>Compare branches, PRs, impact, and risk.</span>
+      <div class="mechanism-grid">
+        <article><span>01</span><h3>Start with the shape</h3><p>See systems, boundaries and hotspots before opening individual files.</p></article>
+        <article><span>02</span><h3>Follow real relationships</h3><p>Trace dependencies and the smallest structural path supporting a question.</p></article>
+        <article><span>03</span><h3>Expand deliberately</h3><p>Give an agent compact orientation, then retrieve deeper context only where needed.</p></article>
       </div>
     </section>
 
-    <section class="reserved">
-      <article>
-        <span>01</span>
-        <h2>Interactive map</h2>
-        <p>Explore system areas, workflows, dependencies, code, and evidence at any altitude.</p>
-      </article>
-      <article>
-        <span>02</span>
-        <h2>Live demonstration</h2>
-        <p>Watch a question move from an AI agent into a highlighted, reviewable route.</p>
-      </article>
-      <article>
-        <span>03</span>
-        <h2>Try Codemap</h2>
-        <p>Installation, GitHub source, supported agents, and sample repositories will appear here.</p>
-      </article>
+    <section class="install-section" id="install" aria-labelledby="install-title">
+      <p class="section-kicker">Private beta</p>
+      <h2 id="install-title">Bring the same map into your workflow.</h2>
+      <p class="install-copy">The public demo needs no installation. Authorized beta users can connect Codemap to Claude Code, Cursor, Codex, or GitHub Copilot through MCP, or open it directly in Cursor and VS Code.</p>
+      <div class="install-grid">
+        <article>
+          <span class="install-label">Agent tools</span>
+          <h3>Install MCP</h3>
+          <p>Give a coding agent scoped graph traversal, dependency paths and bounded expansion.</p>
+          <code>codemap install --path .</code>
+        </article>
+        <article>
+          <span class="install-label">Human view</span>
+          <h3>Open in your IDE</h3>
+          <p>Navigate the generated map inside Cursor or VS Code without spending model tokens.</p>
+          <code>Codemap: Show Map</code>
+        </article>
+        <article>
+          <span class="install-label">Portable surface</span>
+          <h3>Use the CLI / SDK</h3>
+          <p>Generate self-contained interactive HTML or embed the graph in another product.</p>
+          <code>codemap ./your-repo</code>
+        </article>
+      </div>
+      <p class="beta-note">The engine repository is currently private. Public installation will be enabled when the beta package is ready.</p>
     </section>
   </main>
 
   <footer>
-    <strong>Understand a production codebase without reading it first.</strong>
-    <span>Eden Lalum · Nebius Academy 2026</span>
+    <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Codemap</span></a>
+    <p>Structural context for humans and coding agents.</p>
+    <a href="https://github.com/codejacker/codemap-interface">GitHub ↗</a>
   </footer>
 </body>
 </html>
